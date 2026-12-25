@@ -1,0 +1,5 @@
+{
+  "name": "luau-vm-obf",
+  "private": true,
+  "type": "module"
+}
