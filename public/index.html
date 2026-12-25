@@ -1,1 +1,30 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luau VM Builder</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button, label { background: #161b22; color: #e6edf3; border: 1px solid #30363d; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+    button.go { background: #238636; border-color: #2ea043; font-weight: 700; }
+    textarea { width: 100%; min-height: 220px; margin-bottom: 10px; padding: 12px; border-radius: 8px; background: #161b22; color: #e6edf3; border: 1px solid #30363d; font-family: ui-monospace, monospace; }
+    #status { font-size: 13px; color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <label for="fileInput">Import .lua / .luau</label>
+    <input id="fileInput" type="file" accept="*/*" hidden />
+    <button class="go" id="buildBtn">Build VM</button>
+    <button id="copyBtn">Copy</button>
+    <button id="dlBtn">Download</button>
+  </div>
+  <textarea id="src" placeholder="-- วางหรือ Import โค้ด Luau"></textarea>
+  <textarea id="out" placeholder="-- ผลลัพธ์ setmetatable VM" readonly></textarea>
+  <div id="status">พร้อมใช้งาน</div>
+  <script src="./app.js"></script>
+</body>
+</html>
