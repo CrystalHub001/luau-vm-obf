@@ -1,64 +1,147 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d18">
 <title>Crystal Obfuscator</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="top">
-  <div class="brand"><div class="logo">C</div><div><b>CRYSTAL</b><small> LUA / LUAU OBFUSCATOR</small></div></div>
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <b>CRYSTAL</b>
+      <small>LUA / LUAU OBFUSCATOR</small>
+    </div>
+  </div>
   <span class="tag">ADVANCED</span>
 </header>
+
 <main>
   <section class="intro">
     <p class="eyebrow">CODE PROTECTION WORKSPACE</p>
-    <h1>Obfuscate your<br><span>Lua &amp; Luau</span></h1>
-    <p class="sub">แปลง String และลดรูปแบบโค้ด พร้อมใช้งานบนมือถือ</p>
+    <h1>Obfuscate your<br><span>Lua & Luau</span></h1>
+    <p class="sub">เครื่องมือ Obfuscator สำหรับ Lua และ Luau</p>
   </section>
 
   <section class="panel">
-    <div class="section-head"><div><span class="step">01</span><b>ตั้งค่า</b></div><span class="muted">CONFIGURATION</span></div>
-    <div class="field">
-      <label for="language">ภาษาเป้าหมาย</label>
-      <select id="language"><option value="both">Auto / Lua + Luau</option><option value="lua">Lua</option><option value="luau">Luau</option></select>
+    <div class="section-head">
+      <b>01 — Configuration</b>
     </div>
+
+    <label>ภาษาเป้าหมาย</label>
+    <select id="language">
+      <option value="both">Auto / Lua + Luau</option>
+      <option value="lua">Lua</option>
+      <option value="luau">Luau</option>
+    </select>
+
     <div class="checks">
-      <label class="check"><input type="checkbox" id="encodeStrings" checked><span><b>String encoding</b><small>แปลงข้อความเป็น string.char()</small></span></label>
-      <label class="check"><input type="checkbox" id="stripComments" checked><span><b>Remove comments</b><small>ลบคอมเมนต์ออกจากโค้ด</small></span></label>
-      <label class="check"><input type="checkbox" id="compact" checked><span><b>Compact output</b><small>ลดช่องว่างที่ไม่จำเป็น</small></span></label>
+      <label class="check">
+        <input type="checkbox" id="encodeStrings" checked>
+        <span>String Encoding</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="stripComments" checked>
+        <span>Remove Comments</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="compact" checked>
+        <span>Compact Output</span>
+      </label>
     </div>
-    <div class="notice">หมายเหตุ: เครื่องมือนี้ใช้การแปลงแบบ conservative เพื่อรักษาการทำงานของโค้ด ไม่ได้เปลี่ยนชื่อตัวแปรหรือสร้าง Control Flow ปลอม</div>
   </section>
 
   <section class="panel">
-    <div class="section-head"><div><span class="step">02</span><b>Source code</b></div><button class="text-btn" id="clearInput">ล้างโค้ด</button></div>
-    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="-- วางโค้ด Lua / Luau ที่นี่&#10;print('Hello World')"></textarea>
-    <div class="editor-foot"><span id="inputStats">0 characters</span><button class="text-btn" id="pasteBtn">วางจาก Clipboard</button></div>
+    <div class="section-head">
+      <b>02 — Source Code</b>
+      <button class="text-btn" id="clearInput">CLEAR</button>
+    </div>
+
+    <input
+      type="file"
+      id="fileInput"
+      accept=".lua,.luau,text/plain"
+      hidden
+    >
+
+    <label for="fileInput" class="upload">
+      <div class="upload-icon">↑</div>
+      <b>Upload Lua / Luau File</b>
+      <small>แตะเพื่อเลือกไฟล์จากโทรศัพท์</small>
+      <span class="upload-types">.LUA &nbsp; .LUAU</span>
+    </label>
+
+    <div id="fileInfo" class="file-info" hidden>
+      <span>📄</span>
+      <div class="file-details">
+        <b id="fileName">filename.lua</b>
+        <small id="fileSize">0 KB</small>
+      </div>
+      <button id="removeFile" class="remove">✕</button>
+    </div>
+
+    <textarea
+      id="source"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+      placeholder="วางโค้ด Lua / Luau ที่นี่..."
+    ></textarea>
+
+    <div class="editor-foot">
+      <span id="inputStats">0 characters</span>
+      <button class="text-btn" id="pasteBtn">PASTE</button>
+    </div>
   </section>
 
-  <button class="run" id="obfuscate"><span>✦</span> OBFUSCATE CODE <span class="arrow">→</span></button>
-  <p id="status" class="status" role="status">ประมวลผลภายในเบราว์เซอร์ ไม่มีการอัปโหลดโค้ด</p>
+  <button class="run" id="obfuscate">
+    ✦ OBFUSCATE CODE →
+  </button>
+
+  <p id="status" class="status">
+    Processing locally in your browser
+  </p>
 
   <section class="panel">
-    <div class="section-head"><div><span class="step">03</span><b>Obfuscated output</b></div><span class="muted" id="outputStats">READY</span></div>
-    <textarea id="output" spellcheck="false" readonly placeholder="ผลลัพธ์จะแสดงที่นี่..."></textarea>
+    <div class="section-head">
+      <b>03 — Obfuscated Output</b>
+      <span id="outputStats">READY</span>
+    </div>
+
+    <textarea
+      id="output"
+      readonly
+      spellcheck="false"
+      placeholder="ผลลัพธ์จะแสดงที่นี่..."
+    ></textarea>
+
     <div class="actions">
-      <button class="secondary" id="copyBtn">คัดลอก</button>
-      <button class="secondary" id="downloadLua">ดาวน์โหลด .lua</button>
-      <button class="secondary" id="downloadLuau">ดาวน์โหลด .luau</button>
+      <button id="copyBtn">COPY</button>
+      <button id="downloadLua">SAVE .LUA</button>
+      <button id="downloadLuau">SAVE .LUAU</button>
     </div>
   </section>
 
   <section class="panel info">
-    <b>ข้อควรรู้เกี่ยวกับ Executor</b>
-    <p>ผลลัพธ์เป็น Lua/Luau source code ปกติ ไม่ได้ผูกกับ Executor รายใดรายหนึ่ง ความเข้ากันได้ขึ้นอยู่กับ API และสภาพแวดล้อมที่สคริปต์ต้นฉบับเรียกใช้</p>
-    <p>String encoding ไม่ใช่การเข้ารหัสลับ ผู้ที่อ่านโค้ดสามารถถอดกลับได้ และไม่สามารถป้องกันการดึงโค้ดขณะรันได้</p>
+    <b>About Crystal Obfuscator</b>
+    <p>
+      ประมวลผลภายในเบราว์เซอร์ ไม่มีการส่ง Source Code
+      ไปยังเซิร์ฟเวอร์
+    </p>
+    <p>
+      String Encoding ไม่ใช่ Encryption และไม่ได้ป้องกัน
+      Reverse Engineering ได้อย่างสมบูรณ์
+    </p>
   </section>
-  <footer>CRYSTAL OBFUSCATOR <span>•</span> LOCAL PROCESSING</footer>
+
+  <footer>CRYSTAL OBFUSCATOR • 2026</footer>
 </main>
+
 <script src="app.js"></script>
 </body>
 </html>
