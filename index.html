@@ -53,6 +53,18 @@
         <input type="checkbox" id="compact" checked>
         <span>Compact Output</span>
       </label>
+      <label class="check">
+        <input type="checkbox" id="renameVars" checked>
+        <span>Rename Variables</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="encodeNumbers" checked>
+        <span>Encode Numbers</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="junkCode">
+        <span>Junk Code Padding</span>
+      </label>
     </div>
   </section>
 
@@ -136,6 +148,10 @@
     <p>
       String Encoding ไม่ใช่ Encryption และไม่ได้ป้องกัน
       Reverse Engineering ได้อย่างสมบูรณ์
+    </p>
+    <p>
+      Rename Variables ใช้การวิเคราะห์ scope แบบ heuristic (ไม่ใช่
+      parser เต็มรูปแบบ) ควรทดสอบผลลัพธ์ก่อนนำไปใช้งานจริงเสมอ
     </p>
   </section>
 
